@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fr" data-brand="resonance">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resonance · Carnet de dégustation</title>
+<meta name="claude:search" content="Espace client Resonance où l'on crée son compte, tient un carnet de dégustation de spiritueux (whisky, rhum, cognac, âge, fûts, degré, photo, nez, bouche, finale) et suit un rituel minuté de deux minutes raconté par une anecdote du monde des spiritueux. Habillage bleu nuit, cuivre et sauge. Aussi : journal de bar, minuteur de préparation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, sensoriel, maison de luxe — un carnet personnel, pas un tableau de bord.
+   IDEA: le carnet de dégustation relié, avec ses fiches techniques imprimées.
+   PICTURE: le verre posé sur les deux disques (rond et carré), ondes autour.
+   COLOUR and TYPE: Œnora bordeaux/or/ivoire + Cormorant ; Resonance bleu nuit/cuivre/sauge + Montserrat.
+   LAYOUT: bandeau de marque plein, une colonne de fiches, formulaire en sections calmes. */
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-brand=oenora]{--bg:light-dark(#F4EEE3,#140A0E);--paper:light-dark(#FBF8F2,#21121A);--ink:light-dark(#1A1A1A,#F4EEE3);--mute:light-dark(#5A524E,#C2B2AA);--main:#4A1525;--main2:#2E0B16;--on:#F4EEE3;--acc:light-dark(#7E5F30,#D4B67E);--gold:#C9A96E;--line:light-dark(#DCD2C2,#3D2731);--soft:light-dark(#EFE4D3,#2B1820);--tf:'Cormorant Garamond',Georgia,serif;--bf:Inter,system-ui,sans-serif;--tw:500;--ts:1}
+html[data-brand=resonance]{--bg:light-dark(#EEE7DB,#0F1620);--paper:light-dark(#F8F4EC,#18222F);--ink:light-dark(#1E2A3A,#EEE7DB);--mute:light-dark(#566170,#A8B2BE);--main:#1E2A3A;--main2:#141D29;--on:#EEE7DB;--acc:light-dark(#8E5220,#D99559);--gold:#B87333;--sage:#7FA396;--line:light-dark(#D6CCBC,#2C3A4B);--soft:light-dark(#E3DACB,#223042);--tf:Montserrat,system-ui,sans-serif;--bf:Montserrat,system-ui,sans-serif;--tw:300;--ts:.86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip}
+h1,h2,h3{font-family:var(--tf);font-weight:var(--tw);line-height:1.08;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--main);color:var(--on);border-bottom:1px solid var(--gold)}
+.top-in{max-width:1240px;margin:auto;padding:14px max(4vw,16px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand svg{flex:none}
+.wm{font-family:var(--tf);font-weight:var(--tw);font-size:26px;letter-spacing:.28em;line-height:1}
+.tg{font-size:11px;letter-spacing:.24em;color:var(--gold);margin-top:5px}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav a{color:var(--on);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;opacity:.82;min-height:44px;display:inline-flex;align-items:center}
+.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.1);box-shadow:inset 0 -2px 0 var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#1A1208;font-weight:500}
+.btn.ghost{background:transparent}
+.btn.dan{color:#A3302A;border-color:#D9A19C}
+.top .btn.pri{margin-left:6px}
+.mode{font-size:13px;text-align:center;padding:6px 16px;background:var(--soft);color:var(--mute)}
+@media(max-width:700px){.nav{margin-left:0;width:100%}.nav a{padding:8px 10px}.top .btn.pri{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#journal" aria-label="Accueil de l'espace"><span id="logo"></span><span><div class="wm" id="wm"></div><div class="tg" id="tgl"></div></span></a>
+    <nav class="nav" id="nav" hidden>
+      <a href="#journal">Mon carnet</a>
+      <a href="#rituel">Le rituel</a>
+      <a href="#palais">Mon palais</a>
+      <a href="#profil">Mon profil</a>
+      <a class="btn pri" href="#nouvelle">Nouvelle fiche</a>
+    </nav>
+  </div>
+</header>
+<div class="mode" id="mode" hidden></div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 64px}
+.load{padding:80px 0;text-align:center;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);color:var(--ink)}
+.hero p{color:var(--mute);max-width:56ch;font-size:17px}
+.pic{background:var(--main);border-radius:20px;overflow:hidden;aspect-ratio:5/4;display:grid;place-items:center}
+.pic svg{width:100%;height:100%}
+.feat{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.feat li{padding-left:22px;position:relative;font-size:15px}
+.feat li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border:1px solid var(--gold);border-radius:50%}
+html[data-brand=resonance] .feat li::before{border-radius:1px;transform:rotate(45deg)}
+.reg{margin-top:clamp(28px,4vw,48px);background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px}
+.reg h2{font-size:calc(34px*var(--ts))}
+.reg .side p{color:var(--mute);font-size:15px}
+@media(max-width:800px){.hero,.reg{grid-template-columns:1fr}.pic{order:-1;aspect-ratio:16/10}.feat{grid-template-columns:1fr}}
+</style>
+<main id="app"><div class="load">Ouverture de votre espace…</div></main>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f>label,.f>.lb{font-size:14px;color:var(--mute)}
+.in{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+textarea.in{min-height:96px;resize:vertical}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.ck.f{flex-direction:row}
+.nav a.btn[aria-current]{background:var(--gold);box-shadow:0 0 0 2px var(--on)}
+.req{color:var(--acc)}
+.err{color:#A3302A;font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--main);color:var(--on);padding:12px 20px;border-radius:999px;border:1px solid var(--gold);z-index:50;font-size:15px;max-width:90vw}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:60;padding:16px}
+.dlg>div{background:var(--paper);border-radius:16px;padding:24px;max-width:440px;width:100%;border:1px solid var(--line)}
+.dlg h3{font-size:calc(28px*var(--ts));margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+
+<style>
+.jh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.jh h1{font-size:clamp(32px,4.4vw,48px)}
+.jh p{margin:6px 0 0;color:var(--mute)}
+.kpi{display:flex;gap:26px;flex-wrap:wrap}
+.kpi div{font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-family:var(--tf);font-weight:var(--tw);font-size:34px;color:var(--ink);line-height:1.1}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.tools .in{width:auto;flex:1 1 200px}
+.tools select.in{flex:0 1 190px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--main);color:var(--on);border-color:var(--main)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.ph{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{height:80%}
+.st{position:absolute;top:10px;left:10px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--paper);color:var(--ink)}
+.fav{position:absolute;top:8px;right:10px;color:var(--gold);font-size:20px}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.cb h3{font-size:calc(23px*var(--ts));}
+.cb .m{font-size:14px;color:var(--mute)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+.empty{text-align:center;padding:48px 16px;background:var(--paper);border:1px dashed var(--line);border-radius:16px}
+.empty h2{font-size:calc(32px*var(--ts));margin:14px 0 6px}
+.empty p{color:var(--mute);max-width:48ch;margin:0 auto 18px}
+</style>
+
+<style>
+.fh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.fh h1{font-size:clamp(30px,4vw,44px)}
+form.fiche{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px}
+.toc a{color:var(--mute);text-decoration:none;padding:8px 12px;border-left:2px solid var(--line);font-size:15px}
+.toc a:hover{color:var(--ink);border-color:var(--gold)}
+fieldset{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:20px clamp(16px,2.4vw,28px) 24px;margin:0 0 18px;scroll-margin-top:16px}
+legend{font-family:var(--tf);font-weight:var(--tw);font-size:calc(26px*var(--ts));padding:0 8px;color:var(--ink)}
+fieldset.rit{border-color:var(--gold);background:linear-gradient(var(--paper),var(--soft))}
+.fs-in{color:var(--mute);font-size:14px;margin:0 0 14px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--gold);height:30px}
+.sl input:not(.t){opacity:.45}
+.sl .v{font-size:14px;color:var(--acc);white-space:nowrap}
+.sl .ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--bg);min-height:46px}
+.tags input{border:0;background:transparent;flex:1 1 140px;min-height:34px;font-size:16px;outline:0}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:3px 4px 3px 12px;font-size:14px}
+.tag button{border:0;background:transparent;cursor:pointer;width:28px;height:28px;border-radius:50%;font-size:16px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sugg button{border:0;background:transparent;color:var(--acc);font-size:13px;cursor:pointer;padding:6px 4px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.starin{display:flex;gap:2px}
+.starin button{border:0;background:transparent;cursor:pointer;font-size:28px;width:44px;height:44px;color:var(--line);line-height:1}
+.starin button.on{color:var(--gold)}
+.photo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.photo .ph{aspect-ratio:3/4;border-radius:12px;border:1px solid var(--line)}
+.actions{position:sticky;bottom:0;background:var(--bg);padding:14px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;z-index:5}
+@media(max-width:860px){form.fiche{grid-template-columns:1fr}.toc{display:none}}
+@media(max-width:480px){.photo{grid-template-columns:110px minmax(0,1fr)}}
+</style>
+
+<style>
+.det{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.det .ph{aspect-ratio:3/4;border-radius:18px;border:1px solid var(--line)}
+.det h1{font-size:clamp(32px,4.6vw,50px)}
+.det .sub{color:var(--mute);font-size:17px;margin:8px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px 20px;margin:20px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{font-size:13px;color:var(--mute)}
+.facts b{display:block;font-weight:500;font-size:16px;color:var(--ink)}
+.blk{margin:22px 0}
+.blk h2{font-size:calc(26px*var(--ts));margin-bottom:10px}
+.meter{display:grid;grid-template-columns:130px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.meter i{display:block;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.meter i span{display:block;height:100%;background:var(--gold)}
+.meter em{font-style:normal;color:var(--mute);text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:14px;margin:0 6px 6px 0}
+.quote{font-family:var(--tf);font-size:calc(22px*var(--ts));line-height:1.4;font-style:italic;border-left:2px solid var(--gold);padding-left:16px;margin:0}
+html[data-brand=resonance] .quote{font-style:normal;font-weight:300}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ba>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+@media(max-width:800px){.det{grid-template-columns:1fr}.det .ph{max-width:320px}.meter{grid-template-columns:100px minmax(0,1fr) 80px}.ba{grid-template-columns:1fr}}
+</style>
+
+<style>
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h2{font-size:calc(26px*var(--ts));margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar i{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;display:block}
+.bar i span{display:block;height:100%;background:var(--main)}
+html[data-theme=dark] .bar i span{background:var(--gold)}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .bar i span{background:var(--gold)}}
+.bar b{text-align:right;font-weight:500}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top5{list-style:none;margin:0;padding:0}
+.top5 li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.top5 li:last-child{border:0}
+@media(max-width:800px){.pal{grid-template-columns:1fr}}
+</style>
+
+<style>
+.rt{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.scene{background:var(--main);border-radius:20px;overflow:hidden;position:relative}
+.scene{background:radial-gradient(ellipse at 50% 75%,var(--main),var(--main2))}
+.scene svg{display:block;width:100%;height:auto;aspect-ratio:640/340;max-height:clamp(230px,46vh,420px)}
+#bt{transition:transform 1.3s cubic-bezier(.45,.05,.25,1)}
+#bt.fast{transition:none}
+#gl{opacity:0;transition:opacity 1.2s}
+#gl.on{opacity:1}
+.rip ellipse,.rip path{opacity:0;transform-box:fill-box;transform-origin:center}
+.rip.on ellipse,.rip.on path{animation:rip 3s ease-out infinite}
+.rip.on :nth-child(2){animation-delay:1s}.rip.on :nth-child(3){animation-delay:2s}
+@keyframes rip{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.dsc{transition:filter .6s}.dsc.on{filter:drop-shadow(0 0 10px var(--gold))}
+.cap{position:absolute;left:0;right:0;top:14px;text-align:center;color:var(--on);font-size:16px;padding:0 16px}
+.rp{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:start}
+.tm{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dial{position:relative;width:170px;height:170px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--tf);font-weight:var(--tw);font-size:46px;font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:6px;font-size:13px;color:var(--mute);flex-wrap:wrap;justify-content:center}
+.steps span{white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.steps span.on{background:var(--main);color:var(--on);border-color:var(--main)}
+.steps span.ok{border-color:var(--gold);color:var(--acc)}
+.story{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,30px);min-height:300px}
+.story h2{font-size:calc(30px*var(--ts));margin-bottom:4px}
+.story .note{margin:0 0 14px}
+.story p.s{font-family:var(--tf);font-size:calc(21px*var(--ts));line-height:1.5;margin:0 0 8px;opacity:0;transform:translateY(6px);transition:opacity .8s,transform .8s;display:inline}
+html[data-brand=resonance] .story p.s{font-weight:300}
+.story p.s.show{opacity:.62;transform:none}
+.story p.s.cur{opacity:1}
+.story .txt{max-width:66ch}
+.cut{display:block;margin-top:14px;color:var(--acc);font-style:italic}
+.intro p{color:var(--mute);max-width:60ch}
+.intro ol{padding-left:20px;margin:10px 0 18px}
+.intro li{margin:4px 0}
+@media(max-width:760px){.rp{grid-template-columns:1fr}.dial{width:140px;height:140px}.dial b{font-size:38px}.cap{font-size:14px;top:8px}}
+</style>
+
+<div id="layer"></div>
+
+<script>
+{
+const BRAND=document.documentElement.dataset.brand;
+const AR_O=['Fruits rouges','Fruits noirs','Agrumes','Fruits blancs et jaunes','Fruits exotiques','Fruits secs','Floral','Végétal','Épices','Boisé, vanillé','Grillé, torréfié','Minéral','Sous-bois, truffe','Cuir, animal','Brioché, pâtissier','Miel, cire'];
+const AR_R=['Fruits frais','Fruits secs','Agrumes','Floral','Céréales, malt','Miel, vanille','Caramel, toffee','Épices','Chêne, boisé','Fumé, tourbé','Iodé, maritime','Herbacé','Chocolat, café','Cuir, tabac','Médicinal','Noix, amande','Canne, mélasse','Botanique, genièvre'];
+const YEAR=new Date().getFullYear();
+const ST=['Dégustée','En cave','Envie'];
+const B={
+ oenora:{
+  wm:'ŒNORA',tg:'WINE EXPERIENCE',space:'Carnet de dégustation',thing:'vin',things:'vins',
+  ritual:'Rituel Œnora',
+  heroT:'Votre carnet de dégustation, vin après vin.',
+  heroP:"Consignez chaque bouteille ouverte : le domaine, les cépages, le millésime, ce que vous avez senti et goûté. Votre palais prend forme, fiche après fiche.",
+  feats:['Une fiche par vin, avec la photo de la bouteille','Robe, nez, bouche et finale, guidés pas à pas','Votre cave, vos envies et vos coups de cœur','Vos impressions avant et après le rituel Œnora','Vos cépages, régions et millésimes préférés','Un carnet privé, visible de vous seul'],
+  typeK:'type',typeL:'Couleur',types:['Rouge','Blanc','Rosé','Effervescent','Liquoreux, moelleux','Orange','Muté (porto, banyuls…)'],
+  tcol:{'Rouge':'#6E1A2E','Blanc':'#E4D08C','Rosé':'#E9A2A0','Effervescent':'#E9DCA6','Liquoreux, moelleux':'#D9A441','Orange':'#D98E4A','Muté (porto, banyuls…)':'#4F1420'},
+  sug:{grapes:['Cabernet Sauvignon','Merlot','Cabernet Franc','Pinot Noir','Syrah','Grenache','Mourvèdre','Malbec','Carignan','Gamay','Tempranillo','Sangiovese','Nebbiolo','Chardonnay','Sauvignon Blanc','Sémillon','Chenin Blanc','Riesling','Viognier','Gewurztraminer','Pinot Gris','Melon de Bourgogne','Muscat','Savagnin','Albariño']},
+  sections:[
+   {id:'identite',t:'Identité',f:[
+    {k:'photo',t:'photo',l:'Photo de la bouteille'},
+    {k:'status',t:'select',l:'Statut',o:ST,def:'Dégustée'},
+    {k:'name',t:'text',l:'Cuvée',req:1,ph:'Clos des Papes'},
+    {k:'producer',t:'text',l:'Domaine, château',ph:'Domaine Paul Avril'},
+    {k:'type',t:'select',l:'Couleur',o:null},
+    {k:'vintage',t:'text',l:'Millésime',ph:'2019 ou NM',num:1},
+    {k:'grapes',t:'tags',l:'Cépages',full:1},
+    {k:'appellation',t:'text',l:'Appellation',ph:'Châteauneuf-du-Pape'},
+    {k:'region',t:'text',l:'Région',ph:'Vallée du Rhône'},
+    {k:'country',t:'text',l:'Pays',ph:'France',dl:'pays'},
+    {k:'abv',t:'text',l:'Degré (% vol.)',ph:'14,5',num:1},
+    {k:'price',t:'text',l:'Prix (€)',ph:'65',num:1},
+    {k:'where',t:'text',l:"Lieu d'achat",ph:'Caviste, domaine, salon…'}]},
+   {id:'cave',t:'Ma cave',show:v=>v.status==='En cave',f:[
+    {k:'qty',t:'text',l:'Bouteilles en cave',ph:'6',num:1},
+    {k:'spot',t:'text',l:'Emplacement',ph:'Casier B3'},
+    {k:'from',t:'text',l:'À boire à partir de',ph:'2026',num:1},
+    {k:'to',t:'text',l:"Jusqu'à",ph:'2035',num:1}]},
+   {id:'contexte',t:'Le moment',show:v=>v.status!=='Envie',f:[
+    {k:'date',t:'date',l:'Date de dégustation'},
+    {k:'occasion',t:'text',l:'Occasion',ph:'Dîner entre amis'},
+    {k:'with',t:'text',l:'Partagé avec',ph:'Marie, Paul'},
+    {k:'pairing',t:'text',l:'Accord mets',ph:'Agneau de 7 heures'},
+    {k:'temp',t:'text',l:'Température de service (°C)',ph:'16',num:1},
+    {k:'decant',t:'select',l:'Carafage',o:['Non','30 min','1 h','2 h et plus']}]},
+   {id:'oeil',t:"L'œil",show:v=>v.status!=='Envie',f:[
+    {k:'robe',t:'select',l:'Robe',o:['Pourpre','Rubis','Grenat','Tuilé','Jaune pâle','Jaune paille','Or','Ambré','Pétale de rose','Saumon','Framboise','Orangé']},
+    {k:'clarity',t:'select',l:'Limpidité',o:['Brillant','Limpide','Voilé','Trouble']},
+    {k:'eyeI',t:'slider',l:'Intensité de la robe',e:['Pâle','Profonde']}]},
+   {id:'nez',t:'Le nez',show:v=>v.status!=='Envie',f:[
+    {k:'noseI',t:'slider',l:'Intensité',e:['Discret','Expressif']},
+    {k:'nose',t:'chips',l:'Familles aromatiques',o:AR_O,full:1},
+    {k:'noseTxt',t:'text',l:'En quelques mots',ph:'Cerise noire, garrigue, poivre',full:1}]},
+   {id:'bouche',t:'La bouche',show:v=>v.status!=='Envie',f:[
+    {k:'attack',t:'select',l:'Attaque',o:['Souple','Franche','Vive','Puissante']},
+    {k:'acid',t:'slider',l:'Acidité',e:['Plate','Tranchante']},
+    {k:'tannin',t:'slider',l:'Tanins',e:['Soyeux','Serrés'],show:v=>/Rouge|Orange|Muté/.test(v.type||'')},
+    {k:'body',t:'slider',l:'Corps',e:['Léger','Ample']},
+    {k:'sugar',t:'slider',l:'Sucrosité',e:['Sec','Doux']},
+    {k:'alc',t:'slider',l:'Alcool',e:['Fondu','Chaleureux']},
+    {k:'mouth',t:'chips',l:'Arômes en bouche',o:AR_O,full:1},
+    {k:'len',t:'slider',l:'Longueur',e:['Courte','Interminable']}]},
+  ],
+  stat:[['grapes','Cépages les plus dégustés'],['type','Couleurs'],['region','Régions'],['vintage','Millésimes']],
+  sub:e=>[e.producer,e.vintage].filter(Boolean).join(' · '),
+  meta:e=>[e.type,e.appellation||e.region].filter(Boolean).join(' · '),
+  facts:[['type','Couleur'],['vintage','Millésime'],['grapes','Cépages'],['appellation','Appellation'],['region','Région'],['country','Pays'],['abv','Degré','% vol.'],['price','Prix','€'],['where',"Lieu d'achat"],['date','Dégustée le'],['occasion','Occasion'],['with','Avec'],['pairing','Accord'],['temp','Service','°C'],['decant','Carafage'],['robe','Robe'],['clarity','Limpidité'],['attack','Attaque'],['qty','En cave','bt.'],['spot','Emplacement']],
+  meters:[['eyeI','Robe'],['noseI','Nez'],['acid','Acidité'],['tannin','Tanins'],['body','Corps'],['sugar','Sucrosité'],['alc','Alcool'],['len','Longueur']],
+  sample:{status:'Dégustée',name:'Les Sables',producer:'Domaine de la Grange',type:'Rouge',vintage:'2019',grapes:['Grenache','Syrah','Mourvèdre'],appellation:'Côtes-du-Rhône Villages',region:'Vallée du Rhône',country:'France',abv:'14,5',price:'24',where:'Caviste',occasion:'Dîner du dimanche',pairing:'Épaule d\'agneau au thym',temp:'16',decant:'1 h',robe:'Grenat',clarity:'Brillant',eyeI:4,noseI:4,nose:['Fruits noirs','Épices','Sous-bois, truffe'],noseTxt:'Mûre, poivre noir, garrigue',attack:'Franche',acid:3,tannin:3,body:4,sugar:1,alc:4,mouth:['Fruits noirs','Épices'],len:4,rating:4,fav:true,rebuy:true,comment:'Bel équilibre, finale épicée. À regoûter dans deux ans.',ritual:true,ritMin:'2',before:'Tanins un peu serrés à l\'ouverture.',after:'Plus rond, le fruit ressort davantage.',rb:3,ra:4,sample:true}
+ },
+ resonance:{
+  wm:'RESONANCE',tg:'SPIRIT EXPERIENCE',space:'Carnet de dégustation',thing:'spiritueux',things:'spiritueux',
+  ritual:'Rituel Resonance',
+  heroT:'Votre carnet de dégustation, verre après verre.',
+  heroP:"Whisky, rhum, cognac, armagnac, gin : notez l'âge, le fût, le degré, le service, puis le nez, la bouche et la finale. Votre bar et votre palais, au même endroit.",
+  feats:['Une fiche par flacon, avec sa photo','Âge, fûts, finition, brut de fût, tourbe','Nez, bouche, finale, avec ou sans eau','Votre bar : niveau et date d\'ouverture','Vos impressions avant et après le rituel Resonance','Un carnet privé, visible de vous seul'],
+  typeK:'type',typeL:'Catégorie',types:['Whisky','Rhum','Cognac','Armagnac','Calvados','Gin','Vodka','Tequila, mezcal','Brandy','Liqueur','Autre'],
+  tcol:{'Whisky':'#B5762E','Rhum':'#8A4B1F','Cognac':'#A85F22','Armagnac':'#7E3F17','Calvados':'#C08A3A','Gin':'#CFE0DA','Vodka':'#E3E8EA','Tequila, mezcal':'#D9C48A','Brandy':'#93501E','Liqueur':'#6B2A3A','Autre':'#B87333'},
+  sug:{casks:['Ex-bourbon','Sherry oloroso','Sherry PX','Porto','Madère','Sauternes','Vin rouge','Chêne neuf','Chêne français','Chêne américain','Mizunara','Ex-rhum','Ex-cognac','Calvados']},
+  sections:[
+   {id:'identite',t:'Identité',f:[
+    {k:'photo',t:'photo',l:'Photo de la bouteille'},
+    {k:'status',t:'select',l:'Statut',o:['Dégusté','Au bar','Envie'],def:'Dégusté'},
+    {k:'name',t:'text',l:'Nom, édition',req:1,ph:'Quarter Cask 12 ans'},
+    {k:'producer',t:'text',l:'Distillerie, maison',ph:'Distillerie de Kilnaird'},
+    {k:'type',t:'select',l:'Catégorie',o:null},
+    {k:'style',t:'text',l:'Style',ph:'Single malt, agricole, XO…',dl:'styles'},
+    {k:'age',t:'text',l:'Âge (ans)',ph:'12',num:1},
+    {k:'vintage',t:'text',l:'Distillé en',ph:'2011',num:1},
+    {k:'abv',t:'text',l:'Degré (% vol.)',ph:'46',num:1},
+    {k:'casks',t:'tags',l:'Fûts',full:1},
+    {k:'finish',t:'text',l:'Finition',ph:'6 mois en fût de porto'},
+    {k:'peat',t:'slider',l:'Tourbe, fumée',e:['Aucune','Intense']},
+    {k:'cs',t:'check',l:'Brut de fût'},
+    {k:'ncf',t:'check',l:'Non filtré à froid'},
+    {k:'nocol',t:'check',l:'Sans colorant ajouté'},
+    {k:'batch',t:'text',l:'Lot, n° de bouteille',ph:'Batch 4 · 812/3000'},
+    {k:'region',t:'text',l:'Région',ph:'Speyside, Martinique…'},
+    {k:'country',t:'text',l:'Pays',ph:'Écosse',dl:'pays'},
+    {k:'price',t:'text',l:'Prix (€)',ph:'59',num:1},
+    {k:'where',t:'text',l:"Lieu d'achat",ph:'Caviste, distillerie…'}]},
+   {id:'cave',t:'Mon bar',show:v=>v.status==='Au bar',f:[
+    {k:'level',t:'select',l:'Niveau de la bouteille',o:['Pleine, fermée','Entamée','3/4','1/2','1/4','Fond de bouteille']},
+    {k:'opened',t:'date',l:'Ouverte le'},
+    {k:'qty',t:'text',l:'Bouteilles',ph:'1',num:1},
+    {k:'spot',t:'text',l:'Emplacement',ph:'Bar du salon'}]},
+   {id:'contexte',t:'Le moment',show:v=>v.status!=='Envie',f:[
+    {k:'date',t:'date',l:'Date de dégustation'},
+    {k:'occasion',t:'text',l:'Occasion',ph:'Soirée au coin du feu'},
+    {k:'with',t:'text',l:'Partagé avec',ph:'Marc'},
+    {k:'serve',t:'select',l:'Service',o:['Sec','Quelques gouttes d\'eau','Sur glace','En cocktail']},
+    {k:'glass',t:'select',l:'Verre',o:['Glencairn','Tulipe, copita','Ballon','Tumbler','Verre à cocktail']},
+    {k:'rest',t:'select',l:'Aération dans le verre',o:['Aucune','5 min','10 min','15 min et plus']},
+    {k:'pairing',t:'text',l:'Accord',ph:'Chocolat noir, cigare…',full:1}]},
+   {id:'oeil',t:"L'œil",show:v=>v.status!=='Envie',f:[
+    {k:'robe',t:'select',l:'Couleur',o:['Incolore','Paille','Or pâle','Or','Ambre','Cuivre','Acajou','Ébène']},
+    {k:'legs',t:'select',l:'Larmes',o:['Fines et rapides','Régulières','Grasses et lentes']}]},
+   {id:'nez',t:'Le nez',show:v=>v.status!=='Envie',f:[
+    {k:'noseI',t:'slider',l:'Intensité',e:['Discret','Explosif']},
+    {k:'prick',t:'slider',l:"Piquant d'alcool",e:['Aucun','Marqué']},
+    {k:'nose',t:'chips',l:'Familles aromatiques',o:AR_R,full:1},
+    {k:'noseTxt',t:'text',l:'En quelques mots',ph:'Poire mûre, miel de bruyère, fumée de tourbe',full:1},
+    {k:'water',t:'text',l:"Avec une goutte d'eau",ph:'S\'ouvre sur la vanille',full:1}]},
+   {id:'bouche',t:'La bouche et la finale',show:v=>v.status!=='Envie',f:[
+    {k:'sweet',t:'slider',l:'Rondeur, douceur',e:['Sec','Suave']},
+    {k:'heat',t:'slider',l:'Chaleur',e:['Douce','Brûlante']},
+    {k:'tex',t:'slider',l:'Texture',e:['Fluide','Huileuse']},
+    {k:'body',t:'slider',l:'Puissance',e:['Légère','Massive']},
+    {k:'mouth',t:'chips',l:'Arômes en bouche',o:AR_R,full:1},
+    {k:'len',t:'slider',l:'Longueur de la finale',e:['Courte','Interminable']},
+    {k:'fin',t:'chips',l:'Arômes de la finale',o:AR_R,full:1}]},
+  ],
+  stat:[['type','Catégories'],['casks','Fûts préférés'],['producer','Distilleries et maisons'],['country','Pays']],
+  sub:e=>[e.producer,e.age?e.age+' ans':'',e.abv?e.abv+' %':''].filter(Boolean).join(' · '),
+  meta:e=>[e.type,e.style,e.region].filter(Boolean).join(' · '),
+  facts:[['type','Catégorie'],['style','Style'],['age','Âge','ans'],['vintage','Distillé en'],['abv','Degré','% vol.'],['casks','Fûts'],['finish','Finition'],['batch','Lot'],['region','Région'],['country','Pays'],['price','Prix','€'],['where',"Lieu d'achat"],['date','Dégusté le'],['occasion','Occasion'],['with','Avec'],['serve','Service'],['glass','Verre'],['rest','Aération'],['pairing','Accord'],['robe','Couleur'],['legs','Larmes'],['level','Niveau'],['opened','Ouverte le'],['spot','Emplacement']],
+  meters:[['peat','Tourbe'],['noseI','Nez'],['prick','Alcool au nez'],['sweet','Rondeur'],['heat','Chaleur'],['tex','Texture'],['body','Puissance'],['len','Finale']],
+  sample:{status:'Dégusté',name:'Quarter Cask 12 ans',producer:'Distillerie de Kilnaird',type:'Whisky',style:'Single malt',age:'12',abv:'46',casks:['Ex-bourbon','Sherry oloroso'],finish:'Six mois en quart de fût',peat:2,ncf:true,nocol:true,region:'Speyside',country:'Écosse',price:'59',where:'Caviste',occasion:'Soirée au coin du feu',serve:"Quelques gouttes d'eau",glass:'Glencairn',rest:'10 min',pairing:'Chocolat noir 70 %',robe:'Ambre',legs:'Grasses et lentes',noseI:4,prick:2,nose:['Fruits secs','Miel, vanille','Chêne, boisé'],noseTxt:'Figue, miel de bruyère, cire',water:"S'ouvre sur la poire et la vanille",sweet:4,heat:3,tex:4,body:3,mouth:['Caramel, toffee','Épices'],len:4,fin:['Chêne, boisé','Fumé, tourbé'],rating:4,fav:true,comment:'Très rond, une finale boisée qui dure.',ritual:true,ritMin:'2',before:'Alcool un peu présent au premier nez.',after:'Nez plus fondu, le fruit sec passe devant.',rb:3,ra:4,sample:true}
+ }
+};
+const C=B[BRAND];
+C.sections[0].f.find(x=>x.k==='type').o=C.types;
+const DONE=BRAND==='oenora'?'Dégustée':'Dégusté';
+const CAVE=BRAND==='oenora'?'En cave':'Au bar';
+C.sections.push(
+ {id:'rituel',t:C.ritual,cls:'rit',intro:"Vos impressions personnelles, avant et après le rituel. Elles restent dans votre carnet.",show:v=>v.status!=='Envie',f:[
+  {k:'ritual',t:'check',l:'J\'ai vécu le rituel avec cette bouteille',full:1},
+  {k:'ritMin',t:'text',l:'Durée du rituel (min)',ph:'2',num:1,show:v=>v.ritual},
+  {k:'rb',t:'stars',l:'Ma note avant',show:v=>v.ritual},
+  {k:'ra',t:'stars',l:'Ma note après',show:v=>v.ritual},
+  {k:'before',t:'area',l:'Mon ressenti avant',show:v=>v.ritual},
+  {k:'after',t:'area',l:'Mon ressenti après',show:v=>v.ritual}]},
+ {id:'verdict',t:'Mon verdict',f:[
+  {k:'rating',t:'stars',l:'Ma note',show:v=>v.status!=='Envie'},
+  {k:'fav',t:'check',l:'Coup de cœur'},
+  {k:'rebuy',t:'check',l:'À racheter'},
+  {k:'comment',t:'area',l:'Mon commentaire',full:1,ph:'Ce que je retiens de cette bouteille…'}]}
+);
+
+/* ---------- utilitaires ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d&&m?`${+d}/${m}/${y}`:s};
+const stars=n=>n?'★'.repeat(n)+'☆'.repeat(5-n):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const val=x=>Array.isArray(x)?x.join(', '):x;
+function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+function ask(title,msg,ok,okLabel){const l=$('#layer');l.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><h3 id="dlgt">${esc(title)}</h3><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="dno">Annuler</button><button class="btn dan" id="dok">${esc(okLabel||'Confirmer')}</button></div></div></div>`;$('#dno').onclick=()=>l.innerHTML='';$('#dok').onclick=()=>{l.innerHTML='';ok()};$('#dno').focus()}
+
+/* ---------- dessins ---------- */
+function logo(sz){
+ if(BRAND==='oenora')return `<svg width="${sz}" height="${sz}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="none" stroke="#C9A96E" stroke-width="1"/><circle cx="22" cy="22" r="17" fill="none" stroke="#C9A96E" stroke-width=".5" opacity=".6"/><text x="22" y="29.5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="21" fill="#C9A96E">Œ</text></svg>`;
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#B87333"><circle cx="22" cy="22" r="20" stroke-width="1"/><circle cx="22" cy="22" r="14.5" stroke-width="1" opacity=".75"/><circle cx="22" cy="22" r="9" stroke-width="1" opacity=".55"/></g><circle cx="22" cy="22" r="3" fill="#B87333"/></svg>`;
+}
+function heroArt(){
+ const g=BRAND==='oenora';
+ const ring=g?'#C9A96E':'#B87333', liq=g?'#7A1E36':'#C0782E', bg1=g?'#5A1A2D':'#24344A', bg2=g?'#2E0B16':'#121B27';
+ const rings=[0,1,2,3,4].map(i=>`<ellipse cx="250" cy="318" rx="${80+i*34}" ry="${18+i*8}" fill="none" stroke="${ring}" stroke-width="1" opacity="${.7-i*.13}"/>`).join('');
+ const glass=g
+  ?`<path d="M212 92 Q206 170 250 196 Q294 170 288 92 Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><path d="M209 136 Q212 178 250 194 Q288 178 291 136 Z" fill="${liq}"/><ellipse cx="250" cy="136" rx="41" ry="5" fill="#9A3050"/><path d="M247 196 L247 290 L253 290 L253 196 Z" fill="rgba(255,255,255,.6)"/><ellipse cx="250" cy="292" rx="36" ry="6" fill="rgba(255,255,255,.55)"/><path d="M220 100 Q216 140 226 168" stroke="rgba(255,255,255,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>`
+  :`<path d="M206 170 L212 290 Q250 300 288 290 L294 170 Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><path d="M209 236 L212 288 Q250 297 288 288 L291 236 Z" fill="${liq}"/><ellipse cx="250" cy="236" rx="41" ry="5" fill="#D99559"/><rect x="226" y="205" width="34" height="30" rx="4" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.5)" transform="rotate(12 243 220)"/><path d="M216 180 L220 280" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un verre posé sur les deux disques, entouré d'ondes"><defs><radialGradient id="hb" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></radialGradient><radialGradient id="ck" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#C9A27A"/><stop offset="1" stop-color="#8E6A47"/></radialGradient></defs><rect width="500" height="400" fill="url(#hb)"/>${rings}
+ <g transform="translate(0 4)"><ellipse cx="250" cy="312" rx="74" ry="17" fill="#000" opacity=".3"/><ellipse cx="250" cy="304" rx="70" ry="16" fill="#6E5034"/><ellipse cx="250" cy="300" rx="70" ry="16" fill="url(#ck)"/><ellipse cx="250" cy="300" rx="58" ry="12.5" fill="none" stroke="${g?'#4A1525':'#1E2A3A'}" stroke-width=".8" opacity=".5"/></g>
+ <g transform="translate(372 318)"><path d="M-46 0 L0 -15 L46 0 L0 15 Z" fill="#6E5034" transform="translate(0 4)"/><path d="M-46 0 L0 -15 L46 0 L0 15 Z" fill="url(#ck)"/><path d="M-36 0 L0 -11.5 L36 0 L0 11.5 Z" fill="none" stroke="${g?'#4A1525':'#1E2A3A'}" stroke-width=".8" opacity=".5"/></g>
+ ${glass}<text x="250" y="378" text-anchor="middle" font-family="${g?'Cormorant Garamond,serif':'Montserrat,sans-serif'}" font-size="13" letter-spacing="5" fill="${ring}" opacity=".9">${C.tg}</text></svg>`;
+}
+function bottle(e){
+ const c=C.tcol[e.type]||'#8A7A6A';
+ if(BRAND==='oenora')return `<svg viewBox="0 0 60 160" aria-hidden="true"><path d="M24 4h12v40q0 10 10 20q6 8 6 20v66q0 6-6 6H14q-6 0-6-6V84q0-12 6-20q10-10 10-20Z" fill="${c}"/><rect x="23" y="2" width="14" height="14" rx="2" fill="#C9A96E"/><rect x="12" y="92" width="36" height="34" rx="2" fill="#F4EEE3" opacity=".92"/><text x="30" y="113" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" fill="#4A1525">Œ</text></svg>`;
+ return `<svg viewBox="0 0 90 160" aria-hidden="true"><rect x="36" y="4" width="18" height="20" rx="3" fill="#1E2A3A"/><path d="M34 24h22v14q22 6 22 26v84q0 8-8 8H20q-8 0-8-8V64q0-20 22-26Z" fill="${c}" opacity=".92"/><rect x="18" y="86" width="54" height="40" rx="3" fill="#EEE7DB"/><g fill="none" stroke="#B87333"><circle cx="45" cy="106" r="11"/><circle cx="45" cy="106" r="6"/></g></svg>`;
+}
+const photoSrc=p=>p?(p.id?'/_blob/'+encodeURIComponent(p.id):(typeof p.data==='string'&&p.data.startsWith('data:image/')?p.data:'')):'';
+const visu=e=>{const s=photoSrc(e.photo);return s?`<img src="${esc(s)}" alt="Photo de la bouteille ${esc(e.name)}">`:bottle(e)};
+
+$('#logo').innerHTML=logo(40);$('#wm').textContent=C.wm;$('#tgl').textContent=C.tg;
+
+/* ---------- stockage ---------- */
+let db=null,usr=null,me=null,mode=null,profile=null,profileLoaded=false,entries=[],assets=null,unsub=[];
+const LK=k=>`${BRAND}-${k}`;
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(LK(k)))??d}catch{return d}},set(k,v){try{localStorage.setItem(LK(k),JSON.stringify(v))}catch{}}};
+const S={
+ async saveProfile(p){if(mode==='cloud'){await db.doc(`data/users/${me}/profile`).set(p);profile=p;profileLoaded=true}else{ls.set('profile',p);profile=p;profileLoaded=true;route()}},
+ async saveEntry(e){if(mode==='cloud')await db.collection(`data/users/${me}/lists/entries`).doc(e.id).set(e);const i=entries.findIndex(x=>x.id===e.id);i<0?entries.push(e):entries[i]=e;if(mode!=='cloud')ls.set('entries',entries);onData()},
+ async delEntry(e){if(mode==='cloud')await db.collection(`data/users/${me}/lists/entries`).doc(e.id).delete();entries=entries.filter(x=>x.id!==e.id);if(mode!=='cloud')ls.set('entries',entries);onData();
+  if(e.photo?.id&&assets){try{await assets.delete(e.photo.id)}catch{}}},
+ async wipe(){for(const e of [...entries])await S.delEntry(e);if(mode==='cloud')await db.doc(`data/users/${me}/profile`).delete();else{try{localStorage.removeItem(LK('profile'))}catch{}}profile=null;route()}
+};
+function startLocal(){if(mode)return;mode='local';profile=ls.get('profile',null);profileLoaded=true;entries=ls.get('entries',[]);
+ const m=$('#mode');m.hidden=false;m.textContent='Version de démonstration : vos fiches sont gardées dans ce navigateur, sur cet appareil.';route()}
+async function startCloud(){mode='cloud';me=await usr.id();
+ try{assets=await claude.use('assets')}catch{assets=null}
+ const pr=db.doc(`data/users/${me}/profile`);
+ unsub.push(pr.onSnapshot(s=>{if(s.exists){profile={...s.data()};profileLoaded=true}else if(!s.metadata||!s.metadata.fromCache){profile=null;profileLoaded=true}route()},err=>{console.warn(err);toast("Votre profil n'a pas pu être chargé.")}));
+ unsub.push(db.collection(`data/users/${me}/lists/entries`).onSnapshot(s=>{entries=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));onData()},err=>console.warn(err)));
+}
+
+/* ---------- routeur ---------- */
+let view=null,detailId=null,editId=null,filt={q:'',st:'Tout',type:'',sort:'date'};
+function route(){
+ if(!mode||!profileLoaded)return;
+ if(!profile){$('#nav').hidden=true;view='accueil';renderWelcome();return}
+ $('#nav').hidden=false;
+ let h=(location.hash||'#journal').slice(1);
+ if(view==='rituel'&&h!=='rituel')clearRit();
+ if(!['journal','palais','profil','nouvelle','fiche','rituel'].includes(h))h='journal';
+ if(h==='fiche'&&!entries.find(e=>e.id===detailId))h='journal';
+ if(h!=='nouvelle')editId=null;
+ view=h;
+ document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ ({journal:renderJournal,palais:renderPalais,profil:renderProfile,nouvelle:renderForm,fiche:renderDetail,rituel:renderRitual})[h]();
+}
+function onData(){if(['journal','palais','fiche'].includes(view))route()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+function go(h){if(location.hash==='#'+h)route();else location.hash=h;scrollTo(0,0)}
+
+/* ---------- accueil + inscription ---------- */
+const PAYS=['France','Belgique','Suisse','Luxembourg','Canada','États-Unis','Royaume-Uni','Allemagne','Italie','Espagne','Portugal','Hong Kong','Singapour','Japon','Chine','Australie','Écosse','Irlande','Martinique','Guadeloupe','Mexique','Autre'];
+async function renderWelcome(){
+ let nm='';try{const p=usr&&await usr.me();nm=(p&&p.name||'').split(' ')[0]}catch{}
+ $('#app').innerHTML=`<section class="hero"><div><h1>${esc(C.heroT)}</h1><p>${esc(C.heroP)}</p><ul class="feat">${C.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div><div class="pic">${heroArt()}</div></section>
+ <section class="reg" aria-labelledby="regt"><div class="side"><h2 id="regt">Créer mon espace</h2><p>Quelques informations pour ouvrir votre ${esc(C.space.toLowerCase())}. Vos fiches sont privées : personne d'autre que vous ne peut les lire.</p></div>
+ <form id="rf" novalidate><div class="grid2">
+  <div class="f"><label for="r1">Prénom <span class="req">*</span></label><input class="in" id="r1" name="first" required autocomplete="given-name" value="${esc(nm)}"></div>
+  <div class="f"><label for="r2">Nom</label><input class="in" id="r2" name="last" autocomplete="family-name"></div>
+  <div class="f"><label for="r3">E-mail <span class="req">*</span></label><input class="in" id="r3" name="email" type="email" required autocomplete="email"></div>
+  <div class="f"><label for="r4">Pays</label><select class="in" id="r4" name="country">${PAYS.map(p=>`<option>${esc(p)}</option>`).join('')}</select></div>
+  <div class="f"><label for="r5">Date de naissance <span class="req">*</span></label><input class="in" id="r5" name="birth" type="date" required max="${today()}"></div>
+  <div class="f"><label for="r6">N° de série du coffret</label><input class="in" id="r6" name="serial" placeholder="Au dos de la carte, facultatif"></div>
+  <div class="f"><label for="r7">Mon niveau</label><select class="in" id="r7" name="level"><option>Curieux</option><option>Amateur éclairé</option><option>Passionné</option><option>Professionnel</option></select></div>
+  <div class="f"><label for="r8">J'aime surtout</label><input class="in" id="r8" name="likes" placeholder="${BRAND==='oenora'?'Les rouges du Rhône':'Les single malts tourbés'}"></div>
+  <label class="ck f full"><input type="checkbox" name="news"> Recevoir les actualités ${esc(C.wm==='ŒNORA'?'Œnora':'Resonance')} par e-mail</label>
+  <label class="ck f full"><input type="checkbox" name="age" required> Je certifie avoir l'âge légal pour consommer de l'alcool dans mon pays <span class="req">*</span></label>
+  <p class="err f full" id="rerr" role="alert"></p>
+  <div class="f full"><button class="btn pri" type="submit">Ouvrir mon carnet</button></div>
+ </div></form></section>`;
+ $('#rf').onsubmit=async ev=>{ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));const er=$('#rerr');
+  if(!fd.first?.trim())return er.textContent='Indiquez votre prénom.';
+  if(!/^\S+@\S+\.\S+$/.test(fd.email||''))return er.textContent='Indiquez une adresse e-mail valide.';
+  if(!fd.birth)return er.textContent='Indiquez votre date de naissance.';
+  const b=new Date(fd.birth+'T00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;
+  const min=['États-Unis'].includes(fd.country)?21:18;
+  if(a<min)return er.textContent=`Cet espace est réservé aux personnes de ${min} ans et plus.`;
+  if(!fd.age)return er.textContent="Merci de certifier l'âge légal.";
+  er.textContent='';
+  try{await S.saveProfile({first:fd.first.trim(),last:(fd.last||'').trim(),email:fd.email.trim(),country:fd.country,birth:fd.birth,serial:(fd.serial||'').trim(),level:fd.level,likes:(fd.likes||'').trim(),news:!!fd.news,since:today()});toast('Bienvenue dans votre carnet.');location.hash='journal'}
+  catch(e){console.warn(e);er.textContent="L'enregistrement n'a pas abouti. Réessayez dans un instant."}};
+}
+
+/* ---------- carnet ---------- */
+function renderJournal(){
+ const rated=entries.filter(e=>e.rating);const avg=rated.length?(rated.reduce((s,e)=>s+e.rating,0)/rated.length).toFixed(1).replace('.',','):'–';
+ const cave=entries.filter(e=>e.status===CAVE).reduce((s,e)=>s+(parseInt(e.qty)||1),0);
+ const sts=['Tout',DONE,CAVE,'Envie','Coups de cœur'];
+ $('#app').innerHTML=`<div class="jh"><div><h1>Bonjour ${esc(profile.first)}</h1><p>Votre ${esc(C.space.toLowerCase())}.</p></div>
+  <div class="kpi"><div><b>${entries.filter(e=>e.status===DONE).length}</b>dégustations</div><div><b>${avg}</b>note moyenne</div><div><b>${cave}</b>${BRAND==='oenora'?'bouteilles en cave':'bouteilles au bar'}</div><div><b>${entries.filter(e=>e.status==='Envie').length}</b>envies</div></div></div>
+  <div class="tools" role="search"><input class="in" id="q" type="search" placeholder="Rechercher un nom, un ${BRAND==='oenora'?'cépage, un millésime':'fût, une distillerie'}…" aria-label="Rechercher" value="${esc(filt.q)}">
+  <div class="chips" role="group" aria-label="Statut">${sts.map(s=>`<button class="chip" data-st="${esc(s)}" aria-pressed="${filt.st===s}">${esc(s)}</button>`).join('')}</div>
+  <select class="in" id="ft" aria-label="${esc(C.typeL)}"><option value="">${esc(C.typeL)} : toutes</option>${C.types.map(t=>`<option ${filt.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+  <select class="in" id="fs" aria-label="Trier"><option value="date">Plus récentes</option><option value="rating">Mieux notées</option><option value="name">Par nom</option><option value="vintage">${BRAND==='oenora'?'Par millésime':'Par âge'}</option></select></div>
+  <div id="list"></div>`;
+ $('#fs').value=filt.sort;
+ $('#q').oninput=e=>{filt.q=e.target.value;list()};
+ document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{filt.st=b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+ $('#ft').onchange=e=>{filt.type=e.target.value;list()};
+ $('#fs').onchange=e=>{filt.sort=e.target.value;list()};
+ list();
+}
+function list(){
+ const q=filt.q.trim().toLowerCase();
+ let r=entries.filter(e=>(filt.st==='Tout'||(filt.st==='Coups de cœur'?e.fav:e.status===filt.st))&&(!filt.type||e.type===filt.type)&&(!q||JSON.stringify([e.name,e.producer,e.vintage,e.grapes,e.casks,e.appellation,e.region,e.country,e.style,e.comment,e.noseTxt]).toLowerCase().includes(q)));
+ const k=filt.sort;
+ r.sort((a,b)=>k==='rating'?(b.rating||0)-(a.rating||0):k==='name'?String(a.name).localeCompare(b.name,'fr'):k==='vintage'?(BRAND==='oenora'?(parseInt(b.vintage)||0)-(parseInt(a.vintage)||0):(parseInt(b.age)||0)-(parseInt(a.age)||0)):String(b.date||b.created).localeCompare(String(a.date||a.created)));
+ const L=$('#list');
+ if(!entries.length){L.innerHTML=`<div class="empty">${logo(64)}<h2>Votre carnet est encore vierge</h2><p>Ajoutez votre première bouteille : prenez-la en photo, notez ce que vous goûtez. Vous pouvez aussi ouvrir une fiche d'exemple pour voir à quoi ressemble un carnet rempli.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#nouvelle">Créer ma première fiche</a><button class="btn" id="ex">Voir une fiche d'exemple</button></div></div>`;
+  $('#ex').onclick=async()=>{const e={...C.sample,id:uid(),created:new Date().toISOString(),date:today()};await S.saveEntry(e);toast("Fiche d'exemple ajoutée : supprimez-la quand vous voulez.")};return}
+ if(!r.length){L.innerHTML=`<div class="empty"><h2>Aucune fiche ne correspond</h2><p>Essayez un autre mot ou retirez un filtre.</p></div>`;return}
+ L.innerHTML=`<div class="cards">${r.map(e=>`<button class="card" data-id="${esc(e.id)}"><div class="ph">${visu(e)}<span class="st">${esc(e.status||DONE)}${e.sample?' · exemple':''}</span>${e.fav?'<span class="fav" aria-label="Coup de cœur">♥</span>':''}</div><div class="cb"><h3>${esc(e.name)}</h3><div class="m">${esc(C.sub(e))}</div><div class="m">${esc(C.meta(e))}</div>${e.rating?`<div class="stars" aria-label="${e.rating} sur 5">${stars(e.rating)}</div>`:''}</div></button>`).join('')}</div>`;
+ L.querySelectorAll('.card').forEach(c=>c.onclick=()=>{detailId=c.dataset.id;go('fiche')});
+}
+
+/* ---------- fiche détaillée ---------- */
+function renderDetail(){
+ const e=entries.find(x=>x.id===detailId);
+ const facts=C.facts.filter(([k])=>e[k]!=null&&e[k]!==''&&!(Array.isArray(e[k])&&!e[k].length)).map(([k,l,u])=>`<div>${esc(l)}<b>${esc(k==='date'||k==='opened'?fdate(e[k]):val(e[k]))}${u?' '+esc(u):''}</b></div>`).join('');
+ const flags=[e.cs&&'Brut de fût',e.ncf&&'Non filtré à froid',e.nocol&&'Sans colorant',e.fav&&'Coup de cœur',e.rebuy&&'À racheter'].filter(Boolean);
+ const meters=C.meters.filter(([k])=>e[k]);
+ const sl=k=>{for(const s of C.sections)for(const f of s.f)if(f.k===k)return f};
+ const aro=(k,l)=>e[k]?.length?`<div class="blk"><h2>${esc(l)}</h2>${e[k].map(a=>`<span class="pill">${esc(a)}</span>`).join('')}</div>`:'';
+ const cave=e.status===CAVE&&BRAND==='oenora'&&(e.from||e.to)?`<p class="note">Fenêtre de dégustation : ${esc(e.from||'?')} – ${esc(e.to||'?')}${e.to&&+e.to<=YEAR?' · à boire maintenant':''}</p>`:'';
+ $('#app').innerHTML=`<p><a href="#journal" class="btn ghost">← Mon carnet</a></p><article class="det"><div class="ph">${visu(e)}</div><div>
+  <h1>${esc(e.name)}</h1><p class="sub">${esc(C.sub(e))}${C.meta(e)?' · '+esc(C.meta(e)):''}</p>
+  ${e.rating?`<div class="stars" style="font-size:24px" aria-label="${e.rating} sur 5">${stars(e.rating)}</div>`:''}
+  ${flags.length?`<div style="margin-top:10px">${flags.map(f=>`<span class="pill">${esc(f)}</span>`).join('')}</div>`:''}${cave}
+  ${e.comment?`<div class="blk"><p class="quote">${esc(e.comment)}</p></div>`:''}
+  <div class="facts">${facts}</div>
+  ${meters.length?`<div class="blk"><h2>Profil</h2>${meters.map(([k,l])=>{const f=sl(k);return `<div class="meter"><span>${esc(l)}</span><i><span style="width:${e[k]*20}%"></span></i><em>${esc(f.e?(e[k]<=2?f.e[0]:e[k]>=4?f.e[1]:'Moyen'):'')}</em></div>`}).join('')}</div>`:''}
+  ${aro('nose','Le nez')}${e.noseTxt?`<p>${esc(e.noseTxt)}</p>`:''}${e.water?`<p class="note">Avec de l'eau : ${esc(e.water)}</p>`:''}
+  ${aro('mouth','La bouche')}${aro('fin','La finale')}
+  ${e.ritual?`<div class="blk"><h2>${esc(C.ritual)}${e.ritMin?` · ${esc(e.ritMin)} min`:''}</h2><div class="ba"><div><div class="note">Avant</div>${e.rb?`<div class="stars">${stars(e.rb)}</div>`:''}<p>${esc(e.before||'')}</p></div><div><div class="note">Après</div>${e.ra?`<div class="stars">${stars(e.ra)}</div>`:''}<p>${esc(e.after||'')}</p></div></div></div>`:''}
+  <div class="row" style="margin-top:26px"><button class="btn pri" id="ed">Modifier</button><button class="btn" id="re">Nouvelle dégustation de cette bouteille</button><button class="btn" id="cp">Copier la fiche</button><button class="btn dan" id="dl">Supprimer</button></div>
+ </div></article>`;
+ $('#ed').onclick=()=>{editId=e.id;dupFrom=null;go('nouvelle');};
+ $('#re').onclick=()=>{editId=null;dupFrom=e.id;go('nouvelle')};
+ $('#cp').onclick=async()=>{const t=[`${C.wm} · ${e.name}`,C.sub(e),C.meta(e),e.rating?stars(e.rating):'',e.noseTxt?'Nez : '+e.noseTxt:'',e.comment||''].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(t);toast('Fiche copiée.')}catch{toast('La copie a été refusée par le navigateur.')}};
+ $('#dl').onclick=()=>ask('Supprimer cette fiche ?',`« ${e.name} » sera retirée de votre carnet, avec sa photo. Cette action est définitive.`,async()=>{try{await S.delEntry(e);toast('Fiche supprimée.');go('journal')}catch{toast("La suppression n'a pas abouti.")}},'Supprimer');
+}
+
+/* ---------- formulaire ---------- */
+let dupFrom=null,photoTmp=null;
+function fieldHTML(f,v){
+ const id='f-'+f.k,x=v[f.k],full=f.full?' full':'',sh=f.show?` data-show="${f.k}"`:'';
+ const lab=`<label for="${id}">${esc(f.l)}${f.req?' <span class="req">*</span>':''}</label>`;
+ if(f.t==='photo'){photoTmp=v.photo||null;return `<div class="f full photo"><div class="ph" id="pv">${visu(v)}</div><div><div class="lb">${esc(f.l)}</div><p class="note">Prenez l'étiquette de face, bien éclairée. Sur téléphone, l'appareil photo s'ouvre directement.</p><div class="row"><label class="btn" for="pf">${v.photo?'Changer la photo':'Ajouter une photo'}</label><input id="pf" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>${v.photo?'<button type="button" class="btn ghost" id="prm">Retirer</button>':''}</div><p class="note" id="pst" role="status"></p></div></div>`}
+ if(f.t==='text')return `<div class="f${full}"${sh}>${lab}<input class="in" id="${id}" data-k="${f.k}" data-t="text" value="${esc(x??'')}" placeholder="${esc(f.ph||'')}"${f.num?' inputmode="decimal"':''}${f.dl?` list="dl-${f.dl}"`:''}${f.req?' required':''}></div>`;
+ if(f.t==='date')return `<div class="f${full}"${sh}>${lab}<input class="in" type="date" id="${id}" data-k="${f.k}" data-t="text" value="${esc(x??'')}"></div>`;
+ if(f.t==='area')return `<div class="f${full}"${sh}>${lab}<textarea class="in" id="${id}" data-k="${f.k}" data-t="text" placeholder="${esc(f.ph||'')}">${esc(x??'')}</textarea></div>`;
+ if(f.t==='select')return `<div class="f${full}"${sh}>${lab}<select class="in" id="${id}" data-k="${f.k}" data-t="text">${f.def?'':'<option value="">—</option>'}${f.o.map(o=>`<option ${x===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+ if(f.t==='check')return `<label class="ck f${full}"${sh}><input type="checkbox" id="${id}" data-k="${f.k}" data-t="check" ${x?'checked':''}> ${esc(f.l)}</label>`;
+ if(f.t==='slider'){const on=x!=null&&x!=='';return `<div class="f sl${full}"${sh}><label for="${id}">${esc(f.l)}</label><span class="v" id="${id}-v">${on?esc(f.e[0]===''?x:(x<=2?f.e[0]:x>=4?f.e[1]:'Moyen'))+' · '+x+'/5':'Non noté'}</span><input type="range" min="1" max="5" step="1" id="${id}" data-k="${f.k}" data-t="slider" value="${on?x:3}" class="${on?'t':''}"><div class="ends"><span>${esc(f.e[0])}</span><span>${esc(f.e[1])}</span></div></div>`}
+ if(f.t==='chips')return `<div class="f${full}"${sh}><div class="lb" id="${id}-l">${esc(f.l)}</div><div class="chips" data-k="${f.k}" data-t="chips" role="group" aria-labelledby="${id}-l">${f.o.map(o=>`<button type="button" class="chip" aria-pressed="${(x||[]).includes(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+ if(f.t==='tags'){const s=C.sug[f.k]||[];return `<div class="f${full}"${sh}><label for="${id}">${esc(f.l)}</label><div class="tags" data-k="${f.k}" data-t="tags">${(x||[]).map(t=>`<span class="tag" data-v="${esc(t)}">${esc(t)}<button type="button" aria-label="Retirer ${esc(t)}">×</button></span>`).join('')}<input id="${id}" placeholder="Écrire puis Entrée" list="dl-${f.k}"></div><datalist id="dl-${f.k}">${s.map(o=>`<option value="${esc(o)}">`).join('')}</datalist><div class="sugg">${s.slice(0,10).map(o=>`<button type="button" data-add="${esc(o)}">+ ${esc(o)}</button>`).join('')}</div></div>`}
+ if(f.t==='stars')return `<div class="f${full}"${sh}><div class="lb" id="${id}-l">${esc(f.l)}</div><div class="starin" data-k="${f.k}" data-t="stars" data-v="${x||0}" role="group" aria-labelledby="${id}-l">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=(x||0)?'on':''}" aria-label="${i} sur 5" aria-pressed="${i===x}">★</button>`).join('')}</div></div>`;
+ return '';
+}
+function readForm(){
+ const v={};
+ document.querySelectorAll('form.fiche [data-k]').forEach(el=>{const k=el.dataset.k,t=el.dataset.t;
+  if(t==='text')v[k]=el.value.trim();
+  else if(t==='check')v[k]=el.checked;
+  else if(t==='slider')v[k]=el.classList.contains('t')?+el.value:null;
+  else if(t==='chips')v[k]=[...el.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
+  else if(t==='tags')v[k]=[...el.querySelectorAll('.tag')].map(s=>s.dataset.v);
+  else if(t==='stars')v[k]=+el.dataset.v||null;});
+ return v;
+}
+function applyShow(){
+ const v=readForm();
+ C.sections.forEach(s=>{const fs=document.getElementById('s-'+s.id);if(fs){const on=!s.show||s.show(v);fs.hidden=!on;const a=document.querySelector(`.toc a[href="#s-${s.id}"]`);if(a)a.hidden=!on}
+  s.f.forEach(f=>{if(f.show){const w=document.querySelector(`[data-show="${f.k}"]`);if(w)w.hidden=!f.show(v)}})});
+}
+function renderForm(){
+ const base=editId?entries.find(e=>e.id===editId):null;
+ const src=dupFrom?entries.find(e=>e.id===dupFrom):null;
+ let v=base?{...base}:{status:C.sections[0].f[1].def,date:today()};
+ if(preset&&!base){v={...v,...preset}}preset=null;
+ if(src){const keep=['name','producer','type','vintage','grapes','appellation','region','country','abv','price','where','style','age','casks','finish','peat','cs','ncf','nocol','batch','photo'];keep.forEach(k=>{if(src[k]!=null)v[k]=src[k]});v.status=DONE}
+ $('#app').innerHTML=`<div class="fh"><div><h1>${base?'Modifier la fiche':src?'Nouvelle dégustation':'Nouvelle fiche'}</h1><p class="note" style="font-size:15px">${src?`Même bouteille que « ${esc(src.name)} » : l'identité est reprise, notez la dégustation du jour.`:'Seul le nom est obligatoire. Remplissez le reste à votre rythme.'}</p></div></div>
+ <form class="fiche" novalidate><nav class="toc" aria-label="Sections">${C.sections.map(s=>`<a href="javascript:void 0" data-go="s-${s.id}">${esc(s.t)}</a>`).join('')}</nav>
+ <div>${C.sections.map(s=>`<fieldset id="s-${s.id}" class="${s.cls||''}"><legend>${esc(s.t)}</legend>${s.intro?`<p class="fs-in">${esc(s.intro)}</p>`:''}<div class="grid2">${s.f.map(f=>fieldHTML(f,v)).join('')}</div></fieldset>`).join('')}
+ <datalist id="dl-pays">${PAYS.map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+ <datalist id="dl-styles">${['Single malt','Blended malt','Blended','Single grain','Bourbon','Rye','Rhum agricole','Rhum traditionnel','Rhum arrangé','VS','VSOP','XO','Hors d\'âge','London Dry','Blanco','Reposado','Añejo','Pays d\'Auge'].map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+ <p class="err" id="ferr" role="alert"></p>
+ <div class="actions"><button type="button" class="btn ghost" id="cancel">Annuler</button><button type="submit" class="btn pri" id="save">Enregistrer la fiche</button></div></div></form>`;
+ dupFrom=null;
+ const F=$('form.fiche');
+ document.querySelectorAll('.toc a[data-go]').forEach(a=>{a.setAttribute('href','#s-'+a.dataset.go.slice(2));a.onclick=ev=>{ev.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})}});
+ F.addEventListener('input',ev=>{const el=ev.target;if(el.type==='range'){el.classList.add('t');const f=C.sections.flatMap(s=>s.f).find(x=>x.k===el.dataset.k);const n=+el.value;$('#'+el.id+'-v').textContent=(n<=2?f.e[0]:n>=4?f.e[1]:'Moyen')+' · '+n+'/5'}applyShow()});
+ F.addEventListener('change',applyShow);
+ F.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  const ch=b.closest('.chips');if(ch&&b.classList.contains('chip')){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+  const st=b.closest('.starin');if(st){const i=[...st.children].indexOf(b)+1;const n=+st.dataset.v===i?0:i;st.dataset.v=n;[...st.children].forEach((x,j)=>{x.classList.toggle('on',j<n);x.setAttribute('aria-pressed',j+1===n)});return}
+  if(b.closest('.tag')){b.closest('.tag').remove();return}
+  if(b.dataset.add){addTag(b.closest('.f').querySelector('.tags'),b.dataset.add);return}});
+ F.querySelectorAll('.tags input').forEach(i=>{i.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===','){ev.preventDefault();addTag(i.parentElement,i.value);i.value=''}else if(ev.key==='Backspace'&&!i.value){i.parentElement.querySelector('.tag:last-of-type')?.remove()}});i.addEventListener('change',()=>{if(i.value&&(C.sug[i.parentElement.dataset.k]||[]).includes(i.value)){addTag(i.parentElement,i.value);i.value=''}});i.addEventListener('blur',()=>{if(i.value.trim()){addTag(i.parentElement,i.value);i.value=''}})});
+ $('#pf').onchange=ev=>{const f=ev.target.files[0];if(f)takePhoto(f,v)};
+ if($('#prm'))$('#prm').onclick=()=>{photoTmp=null;$('#pv').innerHTML=bottle(readForm());$('#prm').remove()};
+ $('#cancel').onclick=()=>{base?(detailId=base.id,go('fiche')):go('journal')};
+ F.onsubmit=async ev=>{ev.preventDefault();const r=readForm();
+  if(!r.name)return($('#ferr').textContent='Donnez au moins un nom à cette bouteille.',$('#f-name').focus());
+  const e={...(base||{}),...r,photo:photoTmp,id:base?base.id:uid(),created:base?base.created:new Date().toISOString(),updated:new Date().toISOString()};
+  if(e.photo==null)delete e.photo;
+  for(const k in e)if(e[k]===null||e[k]===undefined)delete e[k];
+  delete e.sample;
+  const btn=$('#save');btn.disabled=true;btn.textContent='Enregistrement…';
+  try{await S.saveEntry(e);detailId=e.id;toast('Fiche enregistrée.');editId=null;go('fiche')}catch(er){console.warn(er);$('#ferr').textContent="L'enregistrement n'a pas abouti. Vos saisies sont toujours là : réessayez.";btn.disabled=false;btn.textContent='Enregistrer la fiche'}};
+ applyShow();
+}
+function addTag(box,t){t=t.replace(/,/g,'').trim();if(!t)return;if([...box.querySelectorAll('.tag')].some(s=>s.dataset.v.toLowerCase()===t.toLowerCase()))return;const s=document.createElement('span');s.className='tag';s.dataset.v=t;s.textContent=t;const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Retirer '+t);s.appendChild(b);box.insertBefore(s,box.querySelector('input'))}
+async function shrink(file,max,q){
+ const url=URL.createObjectURL(file);try{const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
+ const r=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return {canvas:c,blob:await new Promise(ok=>c.toBlob(ok,'image/jpeg',q))}}finally{URL.revokeObjectURL(url)}}
+async function takePhoto(file){
+ const st=$('#pst');st.textContent='Préparation de la photo…';
+ try{
+  if(assets){const {blob}=await shrink(file,1400,.84);const up=await assets.upload(blob);photoTmp={id:up.id}}
+  else{const {canvas}=await shrink(file,560,.72);photoTmp={data:canvas.toDataURL('image/jpeg',.72)}}
+  $('#pv').innerHTML=`<img src="${esc(photoSrc(photoTmp))}" alt="Aperçu de la photo">`;st.textContent='Photo prête. Elle sera enregistrée avec la fiche.';
+ }catch(e){console.warn(e);st.textContent="Cette image n'a pas pu être lue. Essayez une photo JPEG ou PNG."}
+}
+
+/* ---------- mon palais ---------- */
+function count(arr,key){const m=new Map();arr.forEach(e=>{const v=e[key];(Array.isArray(v)?v:v?[v]:[]).forEach(x=>m.set(x,(m.get(x)||0)+1))});return [...m].sort((a,b)=>b[1]-a[1])}
+function bars(rows,lim=6){if(!rows.length)return '<p class="note">Pas encore assez de fiches.</p>';const mx=rows[0][1];return rows.slice(0,lim).map(([n,c])=>`<div class="bar"><span class="n">${esc(n)}</span><i><span style="width:${c/mx*100}%"></span></i><b>${c}</b></div>`).join('')}
+function renderPalais(){
+ const d=entries.filter(e=>e.status!=='Envie');
+ const rit=d.filter(e=>e.ritual&&e.rb&&e.ra);
+ const avg=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1).replace('.',','):'–';
+ const aro=count(d,'nose').concat();const mouth=count(d,'mouth');
+ const best=[...d].filter(e=>e.rating).sort((a,b)=>b.rating-a.rating).slice(0,5);
+ const drink=BRAND==='oenora'?entries.filter(e=>e.status===CAVE&&e.to&&+e.to<=YEAR+1):entries.filter(e=>e.status===CAVE&&e.opened&&(Date.now()-new Date(e.opened+'T00:00'))>365*864e5);
+ $('#app').innerHTML=`<div class="jh"><div><h1>Mon palais</h1><p>${d.length>1?`Ce que vos ${d.length} fiches disent de vos goûts.`:'Ce que votre première fiche dit déjà de vos goûts.'}</p></div></div>
+ ${d.length<1?`<div class="empty">${logo(64)}<h2>Votre palais se dessine fiche après fiche</h2><p>Dès vos premières dégustations, retrouvez ici vos arômes dominants, vos ${BRAND==='oenora'?'cépages':'catégories'} favoris et vos meilleures notes.</p><a class="btn pri" href="#nouvelle">Créer une fiche</a></div>`:`
+ <div class="pal">
+  <div class="box"><h2>Vos arômes dominants au nez</h2>${bars(aro,8)}</div>
+  <div class="box"><h2>En bouche</h2>${bars(mouth,8)}</div>
+  ${C.stat.map(([k,l])=>`<div class="box"><h2>${esc(l)}</h2>${bars(count(d,k))}</div>`).join('')}
+  <div class="box"><h2>Vos meilleures notes</h2><ul class="top5">${best.map(e=>`<li data-id="${esc(e.id)}"><span>${esc(e.name)} <span class="note">${esc(C.sub(e))}</span></span><span class="stars">${stars(e.rating)}</span></li>`).join('')||'<li class="note">Notez vos fiches pour voir votre podium.</li>'}</ul></div>
+  <div class="box"><h2>${esc(C.ritual)}</h2>${rit.length?`<p>Sur ${rit.length} dégustation${rit.length>1?'s':''} notée${rit.length>1?'s':''} avant et après, vos notes moyennes :</p><div class="kpi"><div><b>${avg(rit.map(e=>e.rb))}</b>avant</div><div><b>${avg(rit.map(e=>e.ra))}</b>après</div></div><p class="note">Vos impressions personnelles, gardées dans votre carnet.</p>`:'<p class="note">Notez une bouteille avant et après le rituel pour retrouver ici vos impressions.</p>'}</div>
+  <div class="box"><h2>${BRAND==='oenora'?'À boire bientôt':'Ouvertes depuis plus d\'un an'}</h2><ul class="top5">${drink.map(e=>`<li data-id="${esc(e.id)}"><span>${esc(e.name)}</span><span class="note">${esc(BRAND==='oenora'?'jusqu\'en '+e.to:'depuis le '+fdate(e.opened))}</span></li>`).join('')||`<li class="note">${BRAND==='oenora'?'Indiquez une fenêtre de garde sur vos bouteilles en cave.':'Indiquez la date d\'ouverture de vos bouteilles au bar.'}</li>`}</ul></div>
+ </div>`}`;
+ document.querySelectorAll('.top5 li[data-id]').forEach(li=>li.onclick=()=>{detailId=li.dataset.id;go('fiche')});
+}
+
+/* ---------- le rituel ---------- */
+const STORIES={
+ oenora:[
+  {t:'Les étoiles de Dom Pérignon',p:[
+   ["On raconte qu'un soir de 1693, dans l'abbaye d'Hautvillers, un moine goûta son vin et s'écria : « Venez vite, je bois des étoiles ! »","Ce moine, c'est Dom Pierre Pérignon, et la légende en a fait l'inventeur du champagne.","Pourtant, à son époque, les bulles étaient un défaut redouté.","Les vins de Champagne refermentaient au printemps, et les bouteilles explosaient dans les caves, parfois en chaîne.","On surnommait même ce vin capricieux le vin du diable.","Alors, que cherchait vraiment Dom Pérignon ?"],
+   ["Il cherchait… à se débarrasser des bulles !","Cellérier exigeant, il travaillait l'assemblage des raisins et la qualité des vins tranquilles.","Les premiers à maîtriser la mousse sont plutôt les Anglais : dès 1662, le savant Christopher Merret décrivait l'ajout de sucre pour rendre le vin pétillant.","Quant à la phrase sur les étoiles, elle est apparue bien plus tard, dans une réclame de la fin du dix-neuvième siècle.","La légende est fausse, mais si belle qu'on continue de la raconter.","À vous de goûter vos étoiles."]]},
+  {t:'Le puceron venu d\'Amérique',p:[
+   ["Dans les années 1860, des vignerons du Gard voient leurs vignes jaunir, puis mourir, sans raison apparente.","En 1868, le botaniste Jules-Émile Planchon arrache un pied malade et découvre, sur les racines, un minuscule puceron jaune.","Il le baptise Phylloxera vastatrix : le dévastateur.","L'insecte est arrivé d'Amérique, sans doute avec des plants importés.","En quelques décennies, il ravage la quasi-totalité du vignoble français, puis européen.","On essaie tout : noyer les vignes en hiver, injecter du poison dans le sol… rien ne suffit."],
+   ["Le salut viendra de l'ennemi lui-même.","Les vignes américaines, habituées au puceron, résistent à ses piqûres.","On décide alors de greffer nos cépages européens sur des racines américaines.","Au Texas, le pépiniériste Thomas Volney Munson étudie des centaines de vignes sauvages et aide à trouver les porte-greffes adaptés aux sols calcaires de Cognac.","En remerciement, il reçoit la Légion d'honneur en 1888.","Aujourd'hui, la plupart des vignes du monde poussent sur des racines américaines : le vin de votre verre a sans doute des pieds d'Amérique."]]},
+  {t:'Le jugement de Paris',p:[
+   ["Le 24 mai 1976, à l'hôtel InterContinental de Paris, un caviste anglais, Steven Spurrier, organise une dégustation un peu particulière.","Autour de la table, onze juges, dont neuf grands noms du vin français.","Au programme, des chardonnays et des cabernets, servis à l'aveugle.","Dans les verres, de grands bourgognes blancs, des bordeaux prestigieux… et quelques vins de Californie, presque inconnus en France.","Personne ne doute de l'issue.","Un seul journaliste a fait le déplacement : George Taber, du magazine Time."],
+   ["Puis vient le verdict.","En blanc, la première place revient à un chardonnay californien, Chateau Montelena 1973.","En rouge, encore la Californie : le cabernet de Stag's Leap Wine Cellars 1973, devant Mouton Rothschild et Haut-Brion.","L'article de Time fait le tour du monde et ouvre la porte aux vins du Nouveau Monde.","Une bouteille de chacun des deux vins gagnants est aujourd'hui conservée au musée national d'histoire américaine, à Washington.","Une leçon qui vaut pour chaque verre : goûtez d'abord, jugez ensuite."]]},
+  {t:'La plus vieille bouteille du monde',p:[
+   ["En 1867, des ouvriers creusent près de Spire, en Allemagne, au bord du Rhin.","Ils mettent au jour la tombe d'un noble romain et de son épouse, datée du quatrième siècle.","Parmi les objets funéraires se trouvent plusieurs bouteilles de verre.","L'une d'elles a quelque chose d'extraordinaire : elle est encore scellée, et un liquide y clapote.","C'est du vin, vieux d'environ mille six cent cinquante ans.","Mais comment a-t-il pu traverser les siècles ?"],
+   ["Le secret tient en une couche d'huile d'olive.","Les Romains versaient de l'huile sur le vin pour le protéger de l'air, puis scellaient le col à la cire.","Ce bouchon improvisé a tenu bon.","Le vin de Spire est exposé au musée historique du Palatinat : c'est la plus ancienne bouteille de vin connue encore fermée.","Personne n'a jamais osé l'ouvrir, de peur qu'il ne réagisse au contact de l'air.","Il n'est sans doute plus bon à boire. Le vôtre, en revanche, n'attend que vous."]]}
+ ],
+ resonance:[
+  {t:'Whisky Galore',p:[
+   ["Février 1941. En pleine guerre, l'Écosse est rationnée, et le whisky se fait rare.","Un cargo, le SS Politician, quitte Liverpool pour la Jamaïque et les États-Unis.","Dans ses cales : du coton, de la vaisselle, des billets de banque… et environ deux cent soixante mille bouteilles de whisky.","Le 5 février, pris dans la tempête, il s'échoue au large de l'île d'Eriskay, dans les Hébrides.","L'équipage est sauvé, mais la cargaison reste coincée dans l'épave.","Et les habitants de l'île comprennent très vite ce qu'elle contient."],
+   ["Pendant des semaines, de nuit, des barques font la navette entre l'épave et la côte.","Les bouteilles sont cachées dans les tourbières, sous les planchers, jusque dans les cheminées.","Les douaniers multiplient les fouilles, et plusieurs insulaires finissent devant le tribunal.","L'histoire inspire à Compton Mackenzie un roman, Whisky Galore, publié en 1947, puis un film culte.","Des bouteilles de l'épave refont encore surface de temps à autre, et partent aux enchères.","Levez votre verre aux habitants d'Eriskay."]]},
+  {t:'Le whisky de Shackleton',p:[
+   ["En 1907, l'explorateur Ernest Shackleton part vers le pôle Sud avec l'expédition Nimrod.","En Antarctique, au cap Royds, ses hommes construisent une cabane de bois pour passer l'hiver.","Dans leurs provisions, des caisses de whisky écossais : un Mackinlay's Rare Old Highland Malt.","En 1909, l'expédition repart en laissant plusieurs caisses sous la cabane.","La glace les recouvre.","Et on les oublie pendant près d'un siècle."],
+   ["Au début des années 2000, des restaurateurs néo-zélandais découvrent les caisses, prises dans la glace.","Le whisky est intact, encore liquide malgré le froid.","Trois bouteilles sont confiées au maître assembleur Richard Paterson, en Écosse, qui analyse le précieux liquide.","Il en recrée une réplique, vendue au profit de la préservation des cabanes.","Les bouteilles d'origine, elles, ont retrouvé leur place en Antarctique.","Un whisky qui a attendu un siècle mérite bien deux minutes."]]},
+  {t:'La part des anges',p:[
+   ["À Cognac, près des chais, on remarque quelque chose d'étrange.","Les murs, les toits, parfois même les arbres, sont couverts d'une fine pellicule noire.","Ce n'est pas de la pollution : c'est un champignon microscopique, qui se nourrit des vapeurs d'alcool.","Car dans les fûts de chêne, l'eau-de-vie respire.","Chaque année, environ deux pour cent s'évaporent à travers le bois.","Les maîtres de chai ont un joli nom pour cette perte : la part des anges."],
+   ["En 1872, un pharmacien de Cognac, Antonin Baudoin, est le premier à décrire ce champignon noir.","En 2007, un mycologue canadien, James Scott, l'étudie en détail et le baptise en son honneur : Baudoinia compniacensis.","On le retrouve aujourd'hui près des chais du monde entier, de l'Écosse au Kentucky.","À l'échelle de Cognac, la part des anges représenterait des millions de bouteilles chaque année.","Les anges ont bon goût.","À vous de prendre la vôtre."]]},
+  {t:'Le sang de Nelson',p:[
+   ["21 octobre 1805, au large du cap Trafalgar.","La flotte britannique de l'amiral Nelson affronte les flottes française et espagnole.","Nelson remporte la bataille, mais il est touché par une balle et meurt à bord du HMS Victory.","Son corps doit être ramené en Angleterre pour des funérailles nationales.","Seulement, le voyage est long.","Le chirurgien du bord a alors une idée."],
+   ["Il place le corps de l'amiral dans un tonneau rempli d'eau-de-vie, du brandy, pour le conserver.","Selon la légende, des marins auraient percé le fût pour y boire en cachette.","D'où le surnom donné au rhum de la Royal Navy : le sang de Nelson.","La ration quotidienne de rhum des marins anglais a duré jusqu'au 31 juillet 1970, le Black Tot Day.","Une légende sans doute exagérée, mais qu'on raconte encore dans tous les ports.","Votre verre, lui, est prêt."]]}
+ ]
+}[BRAND];
+let tts=null,ttsTried=false;const R={phase:'idle',timers:[],raf:0};
+const RSTEP=BRAND==='oenora'?['Disque −','Disque +','Dégustation']:['Disque −','Disque +','Dégustation'];
+function ritScene(){
+ const g=BRAND==='oenora',ring=g?'#C9A96E':'#B87333',bg1=g?'#5A1A2D':'#24344A',bg2=g?'#2E0B16':'#121B27';
+ const rip=(cx,round)=>[0,1,2].map(()=>round?`<ellipse cx="${cx}" cy="262" rx="92" ry="23" fill="none" stroke="${ring}" stroke-width="1.2"/>`:`<path d="M${cx-92} 262 L${cx} 236 L${cx+92} 262 L${cx} 288 Z" fill="none" stroke="${ring}" stroke-width="1.2"/>`).join('');
+ const bottleG=g?`<path d="M-9 -190h18v52q0 12 14 26q9 10 9 26v80q0 6-6 6h-58q-6 0-6-6v-80q0-16 9-26q14-14 14-26Z" fill="#5C1428"/><path d="M-9 -190h18v52q0 12 14 26q9 10 9 26v80q0 6-6 6h-24v-170z" fill="#000" opacity=".18"/><rect x="-10" y="-194" width="20" height="22" rx="2" fill="#C9A96E"/><rect x="-24" y="-78" width="48" height="46" rx="2" fill="#F4EEE3"/><text x="0" y="-50" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="18" fill="#4A1525">Œ</text><path d="M-22 -130q-6 30-6 110" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>`
+  :`<rect x="-14" y="-180" width="28" height="26" rx="4" fill="#0E151F" stroke="#B87333"/><path d="M-16 -154h32v18q40 10 40 40v86q0 10-10 10h-92q-10 0-10-10v-86q0-30 40-40Z" fill="#C0782E"/><path d="M16 -136q40 10 40 40v86q0 10-10 10h-30Z" fill="#000" opacity=".18"/><rect x="-40" y="-92" width="80" height="54" rx="3" fill="#EEE7DB"/><g fill="none" stroke="#B87333"><circle cx="0" cy="-65" r="15"/><circle cx="0" cy="-65" r="8"/></g><path d="M-44 -100v80" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>`;
+ const glass=g?`<path d="M-26 -120 Q-30 -66 0 -52 Q30 -66 26 -120 Z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/><path d="M-28 -90 Q-26 -62 0 -53 Q26 -62 28 -90 Z" fill="#7A1E36"/><path d="M-1.5 -52 V-4 H1.5 V-52Z" fill="rgba(255,255,255,.6)"/><ellipse cx="0" cy="-3" rx="22" ry="4" fill="rgba(255,255,255,.55)"/>`
+  :`<path d="M-30 -74 L-27 -4 Q0 2 27 -4 L30 -74 Z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/><path d="M-29 -40 L-27 -5 Q0 1 27 -5 L29 -40 Z" fill="#C0782E"/>`;
+ return `<svg viewBox="0 0 640 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="La bouteille se pose sur le disque moins, puis sur le disque plus"><defs><radialGradient id="rb" cx=".5" cy=".75" r=".85"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></radialGradient><radialGradient id="rk" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#C9A27A"/><stop offset="1" stop-color="#8E6A47"/></radialGradient></defs>
+ 
+ <g class="rip" id="ripM">${rip(190,1)}</g><g class="rip" id="ripP">${rip(450,0)}</g>
+ <g class="dsc" id="dM"><ellipse cx="190" cy="268" rx="88" ry="21" fill="#6E5034"/><ellipse cx="190" cy="262" rx="88" ry="21" fill="url(#rk)"/><ellipse cx="190" cy="262" rx="72" ry="16" fill="none" stroke="${g?'#4A1525':'#1E2A3A'}" stroke-width=".8" opacity=".5"/><text x="148" y="270" text-anchor="middle" font-size="22" font-family="Inter,sans-serif" fill="${g?'#4A1525':'#1E2A3A'}" opacity=".75">−</text></g>
+ <g class="dsc" id="dP"><path d="M360 268 L450 242 L540 268 L450 294 Z" fill="#6E5034"/><path d="M360 262 L450 236 L540 262 L450 288 Z" fill="url(#rk)"/><path d="M376 262 L450 240 L524 262 L450 284 Z" fill="none" stroke="${g?'#4A1525':'#1E2A3A'}" stroke-width=".8" opacity=".5"/><text x="404" y="270" text-anchor="middle" font-size="20" font-family="Inter,sans-serif" fill="${g?'#4A1525':'#1E2A3A'}" opacity=".75">+</text></g>
+ <text x="190" y="318" text-anchor="middle" font-size="13" letter-spacing="2" fill="${ring}" font-family="${g?'Inter':'Montserrat'},sans-serif">DISQUE −</text><text x="450" y="318" text-anchor="middle" font-size="13" letter-spacing="2" fill="${ring}" font-family="${g?'Inter':'Montserrat'},sans-serif">DISQUE +</text>
+ <g id="gl" transform="translate(320 300)">${glass}</g>
+ <g id="bt" style="transform:translate(190px,-6px)"><g transform="translate(0 0)">${bottleG}</g></g></svg>`;
+}
+const POS={top:[190,-6],minus:[190,262],lift:[190,170],over:[450,170],plus:[450,262]};
+function mv(p,fast){const b=$('#bt');if(!b)return;b.classList.toggle('fast',!!fast);b.style.transform=`translate(${POS[p][0]}px,${POS[p][1]}px)`;if(fast)b.getBoundingClientRect()}
+const later=(f,ms)=>R.timers.push(setTimeout(f,ms));
+function clearRit(){R.timers.forEach(clearTimeout);R.timers=[];cancelAnimationFrame(R.raf);if(tts){try{tts.stop()}catch{}}}
+function renderRitual(){
+ clearRit();R.phase='idle';
+ $('#app').innerHTML=`<div class="jh"><div><h1>${esc(C.ritual)}</h1><p>Deux minutes pour préparer votre ${esc(C.thing)}, au rythme d'une histoire.</p></div></div>
+ <div class="rt"><div class="scene">${ritScene()}<div class="cap" id="cap" aria-live="polite"></div></div>
+ <div class="rp"><div class="tm"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--soft)" stroke-width="6"/><circle id="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg><b id="clk" role="timer" aria-label="Temps restant">1:00</b></div>
+  <div class="steps">${RSTEP.map((s,i)=>`<span data-i="${i}">${esc(s)}</span>`).join('')}</div>
+  <div class="row" style="justify-content:center"><button class="btn" id="rpause" hidden>Pause</button><button class="btn ghost" id="rreset" hidden>Recommencer</button></div></div>
+  <div class="story" id="story"></div></div></div>`;
+ mv('top',true);
+ $('#story').innerHTML=`<div class="intro"><h2>Avant de commencer</h2><ol><li>Posez votre bouteille ouverte sur le disque − (rond) : une minute.</li><li>Déplacez-la sur le disque + (carré) : une minute.</li><li>Servez, et dégustez.</li></ol><p>Pendant ce temps, on vous raconte une histoire du monde ${BRAND==='oenora'?'du vin':'des spiritueux'}.</p><label class="ck" id="vwrap" hidden><input type="checkbox" id="voice" checked> Raconter l'histoire à voix haute</label><div class="row" style="margin-top:12px"><button class="btn pri" id="rgo">Commencer le rituel</button></div></div>`;
+ (async()=>{if(!ttsTried){ttsTried=true;try{tts=window.claude&&await claude.use('tts')}catch{tts=null}
+   if(tts){try{tts.onLine(o=>{if(R.voice&&R.phase.startsWith('run'))showTo(typeof o.line==='number'?o.line:R.shown+1)})}catch{}}}
+  if(tts&&$('#vwrap'))$('#vwrap').hidden=false})();
+ $('#rgo').onclick=startRit;
+ $('#rpause').onclick=togglePause;
+ $('#rreset').onclick=()=>renderRitual();
+}
+function pickStory(){const last=ls.get('story',-1);let i=Math.floor(Math.random()*STORIES.length);if(STORIES.length>1&&i===last)i=(i+1)%STORIES.length;ls.set('story',i);return STORIES[i]}
+function setSteps(a){document.querySelectorAll('.steps span').forEach((s,i)=>{s.classList.toggle('on',i===a);s.classList.toggle('ok',i<a)})}
+function setClock(ms){const s=Math.max(0,Math.ceil(ms/1000));$('#clk').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('#arc').style.strokeDashoffset=339.3*(1-Math.max(0,ms)/60000)}
+function startRit(){
+ R.voice=!!(tts&&$('#voice')&&$('#voice').checked);R.story=pickStory();R.phase='place1';
+ $('#rreset').hidden=false;setSteps(0);setClock(60000);
+ $('#cap').textContent='Posez la bouteille sur le disque −';
+ $('#story').innerHTML=`<h2>${esc(R.story.t)}</h2><p class="note">Première partie · l'histoire commence dès que la bouteille est en place.</p><div class="txt" id="txt"></div>`;
+ mv('top',true);later(()=>mv('minus'),60);
+ later(()=>{$('#dM').classList.add('on');runPart(0)},1700);
+}
+function runPart(i){
+ R.phase='run'+(i+1);R.part=i;R.endAt=Date.now()+60000;R.paused=false;R.shown=-1;
+ $('#rpause').hidden=false;$('#rpause').textContent='Pause';
+ $('#cap').textContent=i?'Bouteille sur le disque + · deuxième minute':'Bouteille sur le disque − · première minute';
+ $('#ripM').classList.toggle('on',i===0);$('#ripP').classList.toggle('on',i===1);
+ const S=R.story.p[i];
+ $('#story').querySelector('.note').textContent=i?'Deuxième partie':'Première partie';
+ $('#txt').innerHTML=S.map(s=>`<p class="s">${esc(s)} </p>`).join('');
+ const tot=S.reduce((a,s)=>a+s.length,0);let acc=0;R.sched=S.map(s=>{const t=acc/tot*52000;acc+=s.length;return t});
+ if(R.voice){tts.speak(S.map(text=>({text,language:'fr'}))).catch(()=>{if(R.phase==='run'+(i+1))R.voice=false})}
+ loop();
+}
+function showTo(k){const ps=document.querySelectorAll('#txt p.s');k=Math.min(k,ps.length-1);if(k<=R.shown&&k>=0&&ps[k].classList.contains('cur'))return;R.shown=Math.max(R.shown,k);ps.forEach((p,j)=>{p.classList.toggle('show',j<=R.shown);p.classList.toggle('cur',j===R.shown)})}
+function loop(){
+ cancelAnimationFrame(R.raf);
+ const step=()=>{if(!R.phase.startsWith('run'))return;
+  const rem=R.paused?R.remain:R.endAt-Date.now();setClock(rem);
+  if(!R.paused){const el=60000-rem;let k=-1;R.sched.forEach((t,j)=>{if(el>=t)k=j});if(!R.voice)showTo(k);else if(R.shown<0)showTo(0);else if(k>R.shown+1)showTo(k-1)}
+  if(!R.paused&&rem<=0){endPart(R.part);return}
+  R.raf=requestAnimationFrame(step)};
+ R.raf=requestAnimationFrame(step);
+ R.timers.push(setInterval(()=>{if(R.phase.startsWith('run')&&!R.paused&&R.endAt-Date.now()<=0&&document.hidden)endPart(R.part)},500));
+}
+function togglePause(){
+ if(!R.phase.startsWith('run'))return;
+ if(!R.paused){R.paused=true;R.remain=R.endAt-Date.now();$('#rpause').textContent='Reprendre';if(R.voice)try{tts.pause()}catch{}}
+ else{R.paused=false;R.endAt=Date.now()+R.remain;$('#rpause').textContent='Pause';if(R.voice)try{tts.resume()}catch{}}
+}
+function endPart(i){
+ cancelAnimationFrame(R.raf);if(tts)try{tts.stop()}catch{}
+ setClock(0);$('#rpause').hidden=true;
+ if(i===0){R.phase='place2';setSteps(1);
+  $('#txt').insertAdjacentHTML('beforeend','<span class="cut">… la suite dans un instant.</span>');
+  $('#cap').textContent='Déplacez la bouteille sur le disque +';
+  $('#ripM').classList.remove('on');$('#dM').classList.remove('on');
+  mv('lift');later(()=>mv('over'),1100);later(()=>mv('plus'),2300);
+  later(()=>{$('#dP').classList.add('on');setClock(60000);runPart(1)},3700);
+ }else{R.phase='done';setSteps(2);$('#ripP').classList.remove('on');
+  document.querySelectorAll('#txt p.s').forEach(p=>{p.classList.add('show');p.classList.remove('cur')});
+  $('#gl').classList.add('on');
+  $('#cap').textContent=BRAND==='oenora'?'Votre vin est prêt':'Votre spiritueux est prêt';
+  $('#story').insertAdjacentHTML('beforeend',`<div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)"><h2>À vous de déguster</h2><p>${BRAND==='oenora'?'Servez-vous, regardez la robe, laissez le vin respirer un instant, puis dégustez.':'Servez-vous, laissez le spiritueux respirer quelques instants dans le verre, puis dégustez.'}</p><div class="row"><button class="btn pri" id="rnote">Noter cette dégustation</button><button class="btn" id="ragain">Refaire le rituel</button></div></div>`);
+  $('#rnote').onclick=()=>{preset={ritual:true,ritMin:'2'};editId=null;dupFrom=null;go('nouvelle')};
+  $('#ragain').onclick=()=>renderRitual();
+ }
+}
+let preset=null;
+
+/* ---------- profil ---------- */
+function renderProfile(){
+ const p=profile;
+ $('#app').innerHTML=`<div class="jh"><div><h1>Mon profil</h1><p>Membre depuis le ${esc(fdate(p.since))}.</p></div></div>
+ <div class="pal"><form class="box" id="pf2" novalidate><h2>Mes informations</h2><div class="grid2">
+  <div class="f"><label for="p1">Prénom</label><input class="in" id="p1" name="first" value="${esc(p.first)}"></div>
+  <div class="f"><label for="p2">Nom</label><input class="in" id="p2" name="last" value="${esc(p.last)}"></div>
+  <div class="f full"><label for="p3">E-mail</label><input class="in" id="p3" type="email" name="email" value="${esc(p.email)}"></div>
+  <div class="f"><label for="p4">Pays</label><select class="in" id="p4" name="country">${PAYS.map(x=>`<option ${x===p.country?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+  <div class="f"><label for="p5">N° de série du coffret</label><input class="in" id="p5" name="serial" value="${esc(p.serial)}"></div>
+  <div class="f"><label for="p6">Mon niveau</label><select class="in" id="p6" name="level">${['Curieux','Amateur éclairé','Passionné','Professionnel'].map(x=>`<option ${x===p.level?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="f"><label for="p7">J'aime surtout</label><input class="in" id="p7" name="likes" value="${esc(p.likes)}"></div>
+  <label class="ck f full"><input type="checkbox" name="news" ${p.news?'checked':''}> Recevoir les actualités par e-mail</label>
+  <div class="f full"><button class="btn pri" type="submit">Enregistrer</button></div></div></form>
+ <div class="box"><h2>Mes données</h2><p>Votre carnet compte ${entries.length} fiche${entries.length>1?'s':''}. Copiez-le au format tableur pour le garder ou l'ouvrir dans Excel.</p><div class="row"><button class="btn" id="csv">Copier mon carnet (CSV)</button></div>
+  <h2 style="margin-top:28px">Supprimer mon espace</h2><p class="note">Toutes vos fiches, photos et informations seront effacées définitivement.</p><button class="btn dan" id="wipe">Supprimer mon espace</button></div></div>`;
+ $('#pf2').onsubmit=async ev=>{ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));try{await S.saveProfile({...p,...fd,news:!!fd.news});toast('Profil mis à jour.')}catch{toast("La mise à jour n'a pas abouti.")}};
+ $('#csv').onclick=async()=>{const ks=[...new Set(C.sections.flatMap(s=>s.f.map(f=>f.k)).filter(k=>k!=='photo'))];const q=x=>'"'+String(val(x)??'').replace(/"/g,'""')+'"';const t=[ks.join(';'),...entries.map(e=>ks.map(k=>q(e[k])).join(';'))].join('\n');try{await navigator.clipboard.writeText(t);toast('Carnet copié : collez-le dans un tableur.')}catch{toast('La copie a été refusée par le navigateur.')}};
+ $('#wipe').onclick=()=>ask('Supprimer votre espace ?',`Vos ${entries.length} fiches, leurs photos et votre profil seront effacés. Cette action est définitive.`,async()=>{try{await S.wipe();toast('Votre espace a été supprimé.')}catch{toast("La suppression n'a pas abouti.")}},'Tout supprimer');
+}
+(async()=>{
+ if(!window.claude||!window.claude.use){startLocal();return}
+ const t=setTimeout(startLocal,15000);
+ try{db=await claude.use('db');usr=await claude.use('user')}catch{}
+ if(mode)return;clearTimeout(t);
+ if(db&&usr){try{await startCloud()}catch(e){console.warn(e);mode=null;startLocal()}}else startLocal();
+})();
+
+}
+</script>
+</body>
+</html>
